@@ -157,7 +157,7 @@
   <ThingDef ParentName="LTS_ApparelUnmakeableNecklaceBase">
     <defName>DV_Exemplar_AmuletOfIllyavrith</defName>
     <label>amulet of Illyavrith</label>
-    <description>An ornate knyfevyn amulet emblazoned with the icon of their archotech god. It radiates sinister psychic energies.\n\nArtefacts such as these are found exclusively among the ranks of the ancient knyfevyn empire's elite exemplar.</description>
+    <description>An ornate knyfevyn amulet emblazoned with the icon of their archotech god. It radiates sinister psychic energies that may influence its wearers proclivities.\n\nArtefacts such as these are found exclusively among the ranks of the ancient Knyfevyn empire's elite Exemplar.</description>
     <techLevel>Archotech</techLevel>
     <costList>
       <Plasteel>20</Plasteel>

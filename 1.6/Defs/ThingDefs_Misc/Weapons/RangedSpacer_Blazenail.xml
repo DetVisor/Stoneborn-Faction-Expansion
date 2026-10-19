@@ -21,6 +21,9 @@
             <Mass>10.2</Mass>
             <EBSG_DamageFactor_Insect>2</EBSG_DamageFactor_Insect>
         </statBases>
+		<equippedStatOffsets>
+		    <MiningSpeed>0.05</MiningSpeed>
+		</equippedStatOffsets>
         <recipeMaker>
             <researchPrerequisite>DV_Research_ShellcrackWeapons</researchPrerequisite>
             <skillRequirements>

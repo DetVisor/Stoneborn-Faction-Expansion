@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <TerrainDef ParentName="FloorBase">
+    <defName>DV_AncientDwarvenFloor</defName>
+    <label>ancient dwarven tile</label>
+    <description>An unnatural gray floor. It is featureless and smooth. It is not concrete, metal, or any other recognizable building material.</description>
+    <texturePath>Terrain/Surfaces/DwarvenTilesAncient</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>340</renderPrecedence>
+    <layerable>false</layerable>
+    <pathCost>2</pathCost>
+    <designationCategory />
+    <color>(107, 100, 90)</color>
+    <statBases>
+      <Beauty>-10</Beauty>
+      <BeautyOutdoors>-5</BeautyOutdoors>
+      <Cleanliness>-3</Cleanliness>
+      <Flammability>0</Flammability>
+      <CleaningTimeFactor>1.5</CleaningTimeFactor>
+    </statBases>
+    <affordances>
+      <li>Light</li>
+      <li>Medium</li>
+      <li>Heavy</li>
+      <li>Walkable</li>
+    </affordances>
+    <fertility>0</fertility>
+  </TerrainDef>
+
+  <!-- Dwarven -->
+
+</Defs>

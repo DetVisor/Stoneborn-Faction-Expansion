@@ -1,0 +1,1567 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="BaseInsect">
+    <defName>DV_Monster_CaveGunk</defName>
+    <label>cavegunk</label>
+    <description>A large, unicellular organism that thrives on scraps of organic materials found anywhere, from the bottom of a kitchen counter, to the forgotten halls of stoneborn vaults. Cavegunks are simple-minded and only exist to consume and replicate.</description>
+    <statBases>
+      <MoveSpeed>2.75</MoveSpeed>
+      <ComfyTemperatureMin>-32</ComfyTemperatureMin>
+      <MarketValue>200</MarketValue>
+      <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.60</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+      <Wildness>0.2</Wildness>
+    </statBases>
+    <tools>
+      <li>
+        <label>slap</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2.2</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <fleshType>DV_Fleshtype_MonsterGunk</fleshType>
+      <body>DV_Gooplike</body>
+      <baseHungerRate>0.40</baseHungerRate>
+      <baseBodySize>1.12</baseBodySize>
+      <baseHealthScale>1.2</baseHealthScale>
+      <meatLabel>goop</meatLabel>
+      <lifeExpectancy>500</lifeExpectancy>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <foodType>None</foodType>
+      <bloodDef>DV_Filth_CavegunkGoop</bloodDef>
+      <trainability>None</trainability>
+      <isImmuneToInfections>true</isImmuneToInfections>
+      <lifeStageAges>
+        <li>
+          <def>EusocialInsectAdult</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Cavegunk_Hit</soundWounded>
+          <soundDeath>Pawn_Cavegunk_Splatter</soundDeath>
+          <soundCall>Pawn_Cavegunk_Call</soundCall>
+          <soundAngry>Pawn_Cavegunk_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps>
+      <li Class="CompProperties_Effecter">
+        <effecterDef>DV_DrippingGunk</effecterDef>
+      </li>
+      <li Class="LTS_StonebornSiteGeneration.CompProperties_DeathEffects">
+        <filthDef>DV_Filth_CavegunkGoop</filthDef>
+        <filthLayersRange>0~2</filthLayersRange>
+        <filthRadius>1</filthRadius>
+        <vanish>True</vanish>
+        <effecterDef>DV_Damage_SlimeVanish</effecterDef>
+        <extraItemList>
+          <li MayRequireAnyOf ="det.epochsgolems,det.epochspottery">
+            <thingDef>DV_Clay</thingDef>
+            <countRange>5~10</countRange>
+          </li>
+        </extraItemList>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>DV_Monster_CaveGunk</defName>
+    <label>cavegunk</label>
+    <race>DV_Monster_CaveGunk</race>
+    <combatPower>50</combatPower>
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <canArriveManhunter>false</canArriveManhunter>
+    <ecoSystemWeight>0.40</ecoSystemWeight>
+    <alternateGraphicChance>0.80</alternateGraphicChance>
+    <canOpenDoors>false</canOpenDoors>
+    <alternateGraphics>
+      <li>
+        <texPath>Things/Pawn/Animal/Cavegunk/CavegunkMithrium</texPath>
+      </li>
+      <li>
+        <texPath>Things/Pawn/Animal/Cavegunk/CavegunkStone</texPath>
+      </li>
+      <li>
+        <texPath>Things/Pawn/Animal/Cavegunk/CavegunkWood</texPath>
+      </li>
+      <li>
+        <texPath>Things/Pawn/Animal/Cavegunk/CavegunkBone</texPath>
+      </li>
+    </alternateGraphics>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Cavegunk/Cavegunk</texPath>
+          <drawSize>1.2</drawSize>
+          <shaderType>Transparent</shaderType>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Cavegunk/Cavegunk</texPath>
+          <drawSize>1.2</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>DV_Monster_Tusktroll</defName>
+    <label>ogre</label>
+    <description>The larger, meaner and smarter cousin of the common northern troll. Ogres, unlike their cousins, are solitary creatures, preferring to live alone in ruins to brood.\n\nOgres are only found outside of their hideouts during mating season, where they're exceptionally rowdy.</description>
+    <statBases>
+      <MoveSpeed>3</MoveSpeed>
+      <MarketValue>550</MarketValue>
+      <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+      <ArmorRating_Heat>-2</ArmorRating_Heat>
+      <InjuryHealingFactor>2.5</InjuryHealingFactor>
+      <Flammability>2</Flammability>
+      <EatingSpeed>1.5</EatingSpeed>
+      <Wildness>0.80</Wildness>
+      <FilthRate>8</FilthRate>
+      <ArmorRating_Blunt>0.32</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.32</ArmorRating_Sharp>
+      <MeatAmount>80</MeatAmount>
+    </statBases>
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>left claw</label>
+        <capacities>
+          <li>Scratch</li>
+          <li>Stab</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>FrontLeftClaws</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>right claw</label>
+        <capacities>
+          <li>Scratch</li>
+          <li>Stab</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>FrontRightClaws</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>23</power>
+        <cooldownTime>2.4</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+        <chanceFactor>0.5</chanceFactor>
+      </li>
+    </tools>
+    <receivesSignals>true</receivesSignals>
+    <comps>
+      <li Class="CompProperties_CanBeDormant" />
+      <li Class="CompProperties_WakeUpDormant">
+        <wakeUpOnDamage>true</wakeUpOnDamage>
+        <onlySendSignalOnce>false</onlySendSignalOnce>
+      </li>
+      <li Class="VEF.AnimalBehaviours.CompProperties_Regeneration">
+        <rateInTicks>5</rateInTicks>
+      </li>
+    </comps>
+    <race>
+      <intelligence>ToolUser</intelligence>
+      <body>DV_BipedalAnimalWithClaws</body>
+      <herdAnimal>false</herdAnimal>
+      <predator>true</predator>
+      <maxPreyBodySize>8.5</maxPreyBodySize>
+      <baseBodySize>2</baseBodySize>
+      <baseHealthScale>3</baseHealthScale>
+      <baseHungerRate>1.5</baseHungerRate>
+      <trainability>None</trainability>
+      <foodType>OmnivoreAnimal, OvivoreAnimal</foodType>
+      <manhunterOnTameFailChance>0.8</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <packAnimal>false</packAnimal>
+      <specialTrainables>
+        <li MayRequire="Ludeon.RimWorld.Odyssey">AttackTarget</li>
+      </specialTrainables>
+      <gestationPeriodDays>12</gestationPeriodDays>
+      <litterSizeCurve>
+        <points>
+          <li>(0.5, 0)</li>
+          <li>(1, 1)</li>
+          <li>(1.5, 1)</li>
+          <li>(2.0, 0)</li>
+        </points>
+      </litterSizeCurve>
+      <lifeExpectancy>10</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>5</minAge>
+          <soundWounded>Pawn_Thrumbo_Pain</soundWounded>
+          <soundDeath>Pawn_Thrumbo_Death</soundDeath>
+          <soundCall>Pawn_Thrumbo_Call</soundCall>
+          <soundAngry>Pawn_Thrumbo_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <soundEating>PredatorLarge_Eat</soundEating>
+      <headPosPerRotation>
+        <li>(0.0, 0, 0.4)</li>
+        <li>(0.27, 0, 0.18)</li>
+        <li>(0.0, 0, 0.1)</li>
+        <li>(-0.27, 0, 0.18)</li>
+      </headPosPerRotation>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>DV_Monster_Tusktroll</defName>
+    <label>ogre</label>
+    <race>DV_Monster_Tusktroll</race>
+    <combatPower>150</combatPower>
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <canOpenDoors>false</canOpenDoors>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Tusktroll/Tusktroll</texPath>
+          <drawSize>2</drawSize>
+          <shadowData>
+            <volume>(1, 0.4, 0.4)</volume>
+            <offset>(0,0,-0.02)</offset>
+          </shadowData>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Tusktroll/Tusktroll_Dessicated</texPath>
+          <drawSize>2</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="BigBirdThingBase">
+    <defName>DV_Monster_Razorbeak</defName>
+    <label>razorbeak</label>
+    <description>A small, chicken-sized, featherless fowl, armed with a razor-sharp beak. Razorbeaks are biological weapons created to disrupt ecosystems and to clear out entire bunkers. Technically, all razorbeaks are female, as they reproduce through parthenogenesis.</description>
+    <statBases>
+      <MoveSpeed>8</MoveSpeed>
+      <MarketValue>120</MarketValue>
+      <ComfyTemperatureMin>-8</ComfyTemperatureMin>
+      <ComfyTemperatureMax>50</ComfyTemperatureMax>
+      <FilthRate>8</FilthRate>
+      <Wildness>0.8</Wildness>
+    </statBases>
+    <race>
+      <herdAnimal>false</herdAnimal>
+      <baseBodySize>0.6</baseBodySize>
+      <baseHealthScale>0.8</baseHealthScale>
+      <baseHungerRate>0.50</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <roamMtbDays>3</roamMtbDays>
+      <lifeExpectancy>15</lifeExpectancy>
+      <meatLabel>razorbeak meat</meatLabel>
+      <manhunterOnTameFailChance>0.70</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>1.00</manhunterOnDamageChance>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.2222</minAge>
+          <soundWounded>Pawn_Chicken_Wounded</soundWounded>
+          <soundDeath>Pawn_Chicken_Death</soundDeath>
+          <soundCall>Pawn_Chicken_Call</soundCall>
+          <soundAngry>Pawn_Chicken_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <soundEating>PredatorSmall_Eat</soundEating>
+      <headPosPerRotation>
+        <li>(0.0, 0, 0.27)</li>
+        <li>(0.25, 0, 0.18)</li>
+        <li>(0.0, 0, 0.08)</li>
+        <li>(-0.25, 0, 0.18)</li>
+      </headPosPerRotation>
+    </race>
+    <tools>
+      <li>
+        <label>claws</label>
+        <capacities>
+          <li>Scratch</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>Feet</linkedBodyPartsGroup>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>14</amount>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+      <li>
+        <label>beak</label>
+        <capacities>
+          <li>Bite</li>
+          <li>Cut</li>
+          <li>Stab</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>1.4</cooldownTime>
+        <linkedBodyPartsGroup>Beak</linkedBodyPartsGroup>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>14</amount>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef ParentName="BigBirdKindBase">
+    <defName>DV_Monster_Razorbeak</defName>
+    <label>razorbeak</label>
+    <labelPlural>razorbeaks</labelPlural>
+    <race>DV_Monster_Razorbeak</race>
+    <combatPower>35</combatPower>
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <canOpenDoors>false</canOpenDoors>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Razorbeak/Razorbeak</texPath>
+          <drawSize>1</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.4, 0.4)</volume>
+            <offset>(0,0,-0.2)</offset>
+          </shadowData>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Razorbeak/Razorbeak_Dessicated</texPath>
+          <drawSize>1</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>DV_Monster_Imp</defName>
+    <label>imp</label>
+    <description>Agile, tough flightless reptilians. Imps are a form of lesser dragon, (which are originally from the stoneborn homeworld of Grugni) their wings are too small to carry their bodies, but their sharp claws, teeth and fire-spitting capabilities make them quite the threat.</description>
+    <statBases>
+      <MoveSpeed>3</MoveSpeed>
+      <MarketValue>550</MarketValue>
+      <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+      <ArmorRating_Heat>-2</ArmorRating_Heat>
+      <InjuryHealingFactor>2.5</InjuryHealingFactor>
+      <Flammability>0</Flammability>
+      <EatingSpeed>1.5</EatingSpeed>
+      <Wildness>0.80</Wildness>
+      <FilthRate>8</FilthRate>
+      <MeatAmount>60</MeatAmount>
+    </statBases>
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>left claw</label>
+        <capacities>
+          <li>Scratch</li>
+          <li>Stab</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>FrontLeftClaws</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>right claw</label>
+        <capacities>
+          <li>Scratch</li>
+          <li>Stab</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>FrontRightClaws</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>20</power>
+        <cooldownTime>2.4</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+        <chanceFactor>0.5</chanceFactor>
+      </li>
+    </tools>
+    <receivesSignals>true</receivesSignals>
+    <comps>
+      <li Class="CompProperties_CanBeDormant" />
+      <li Class="CompProperties_WakeUpDormant">
+        <wakeUpOnDamage>true</wakeUpOnDamage>
+        <onlySendSignalOnce>false</onlySendSignalOnce>
+      </li>
+      <li Class="VEF.AnimalBehaviours.CompProperties_LastStand">
+        <finalCoolDownMultiplier>4</finalCoolDownMultiplier>
+      </li>
+    </comps>
+    <race>
+      <intelligence>ToolUser</intelligence>
+      <body>DV_BipedalAnimalWithClaws</body>
+      <herdAnimal>false</herdAnimal>
+      <predator>true</predator>
+      <maxPreyBodySize>8.5</maxPreyBodySize>
+      <baseBodySize>2</baseBodySize>
+      <baseHealthScale>2</baseHealthScale>
+      <baseHungerRate>1.5</baseHungerRate>
+      <trainability>None</trainability>
+      <foodType>OmnivoreAnimal, OvivoreAnimal</foodType>
+      <manhunterOnTameFailChance>0.8</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <packAnimal>false</packAnimal>
+      <specialTrainables>
+        <li MayRequire="Ludeon.RimWorld.Odyssey">AttackTarget</li>
+        <li MayRequire="Ludeon.RimWorld.Odyssey">DV_ImpFireSpewDef</li>
+      </specialTrainables>
+      <gestationPeriodDays>12</gestationPeriodDays>
+      <litterSizeCurve>
+        <points>
+          <li>(0.5, 0)</li>
+          <li>(1, 1)</li>
+          <li>(1.5, 1)</li>
+          <li>(2.0, 0)</li>
+        </points>
+      </litterSizeCurve>
+      <lifeExpectancy>10</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>5</minAge>
+          <soundWounded>Pawn_Cobra_Wounded</soundWounded>
+          <soundDeath>Pawn_Cobra_Death</soundDeath>
+          <soundCall>Pawn_Cobra_Call</soundCall>
+          <soundAngry>Pawn_Cobra_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <soundEating>PredatorLarge_Eat</soundEating>
+      <headPosPerRotation>
+        <li>(0.0, 0, 0.4)</li>
+        <li>(0.27, 0, 0.18)</li>
+        <li>(0.0, 0, 0.1)</li>
+        <li>(-0.27, 0, 0.18)</li>
+      </headPosPerRotation>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>DV_Monster_Imp</defName>
+    <label>imp</label>
+    <race>DV_Monster_Imp</race>
+    <combatPower>75</combatPower>
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <canOpenDoors>false</canOpenDoors>
+    <abilities>
+      <li>DV_ImpFireSpew</li>
+    </abilities>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Imp/Imp</texPath>
+          <drawSize>1.4</drawSize>
+          <shadowData>
+            <volume>(1, 0.4, 0.4)</volume>
+            <offset>(0,0,-0.02)</offset>
+          </shadowData>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Imp/Imp_Dessicated</texPath>
+          <drawSize>1.4</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="BaseInsect">
+    <defName>DV_Monster_ToxShroom</defName>
+    <label>rook-cap</label>
+    <description>Shambling, large fungus fruiting bodies. The more belligerent and active cousin of plump helmets, rook-caps grow the ability to walk after just a few months in their lifespan, using stubby legs to tumble about and spread their spores. Mostly, they do this by headbutting whatever and whoever they sense.</description>
+    <statBases>
+      <MoveSpeed>3.75</MoveSpeed>
+      <ComfyTemperatureMin>-32</ComfyTemperatureMin>
+      <MarketValue>200</MarketValue>
+      <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+      <Wildness>0.2</Wildness>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+    </statBases>
+    <tools>
+      <li>
+        <label>headbutt</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <deathAction>
+        <workerClass>DeathActionWorker_ToxCloud</workerClass>
+      </deathAction>
+      <body>DV_Mushroomlike</body>
+      <baseHungerRate>0.20</baseHungerRate>
+      <baseBodySize>1.12</baseBodySize>
+      <baseHealthScale>2.2</baseHealthScale>
+      <specificMeatDef>RawFungus</specificMeatDef>
+      <lifeExpectancy>16</lifeExpectancy>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <foodType>None</foodType>
+      <bloodDef IsNull="True" />
+      <trainability>None</trainability>
+      <isImmuneToInfections>true</isImmuneToInfections>
+      <lifeStageAges>
+        <li>
+          <def>EusocialInsectAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps>
+      <li Class="VEF.AnimalBehaviours.CompProperties_CorpseDecayer">
+        <radius>5</radius>
+        <tickInterval>450</tickInterval>
+        <decayOnHitPoints>2</decayOnHitPoints>
+        <nutritionGained>0.1</nutritionGained>
+      </li>
+      <li Class="CompProperties_GasOnDamage">
+        <type>ToxGas</type>
+        <damageFactor>6</damageFactor>
+        <useStackCountAsFactor>true</useStackCountAsFactor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>DV_Monster_ToxShroom</defName>
+    <label>rook-cap</label>
+    <race>DV_Monster_ToxShroom</race>
+    <combatPower>70</combatPower>
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <overrideDeathOnDownedChance>1</overrideDeathOnDownedChance>
+    <canArriveManhunter>false</canArriveManhunter>
+    <ecoSystemWeight>0.40</ecoSystemWeight>
+    <canOpenDoors>false</canOpenDoors>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/ToxShroom/ToxShroom</texPath>
+          <drawSize>1.2</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/ToxShroom/ToxShroom_Dessicated</texPath>
+          <drawSize>1.2</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="BaseInsect">
+    <defName>DV_Monster_Rustbug</defName>
+    <label>rustbug</label>
+    <description>A small, passive insectoid the size of a chihuahua. Rustbugs get their name from mimicry of oxydized metals, using it to trick predators into thinking they're just chunks of scrap. They move slowly and feed on filth, naturally cleaning ruins and scrapyards.</description>
+    <statBases>
+      <MoveSpeed>2.75</MoveSpeed>
+      <ComfyTemperatureMin>-32</ComfyTemperatureMin>
+      <MarketValue>200</MarketValue>
+      <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.80</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+      <Wildness>0.2</Wildness>
+    </statBases>
+    <tools>
+      <li>
+        <label>mandibles</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2.2</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <thinkTreeMain>VEF_AnimalWeirdEater</thinkTreeMain>
+      <body>BeetleLikeWithClaw</body>
+      <baseHungerRate>0.6</baseHungerRate>
+      <baseBodySize>1.12</baseBodySize>
+      <baseHealthScale>2.2</baseHealthScale>
+      <useMeatFrom>Megaspider</useMeatFrom>
+      <lifeExpectancy>8</lifeExpectancy>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <needsRest>true</needsRest>
+      <hasGenders>true</hasGenders>
+      <foodType>VegetarianRoughAnimal</foodType>
+      <bloodDef>Filth_Slime</bloodDef>
+      <trainability>None</trainability>
+      <isImmuneToInfections>true</isImmuneToInfections>
+      <lifeStageAges>
+        <li>
+          <def>EusocialInsectAdult</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Megascarab_Wounded</soundWounded>
+          <soundDeath>Pawn_Megascarab_Death</soundDeath>
+          <soundCall>Pawn_Megascarab_Call</soundCall>
+          <soundAngry>Pawn_Megascarab_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps>
+      <li Class="VEF.AnimalBehaviours.CompProperties_EatWeirdFood">
+        <customThingToEat>
+          <li>Filth_Dirt</li>
+          <li>Filth_AnimalFilth</li>
+          <li>Filth_Blood</li>
+          <li>Filth_Slime</li>
+          <li>Filth_CorpseBile</li>
+          <li>Filth_Slime</li>
+          <li>Plant_Moss</li>
+          <li>Plant_Grass</li>
+          <li>Plant_TallGrass</li>
+        </customThingToEat>
+        <nutrition>1</nutrition>
+        <digThingIfMapEmpty>false</digThingIfMapEmpty>
+        <fullyDestroyThing>true</fullyDestroyThing>
+        <needsWater>false</needsWater>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>DV_Monster_Rustbug</defName>
+    <label>rustbug</label>
+    <race>DV_Monster_Rustbug</race>
+    <combatPower>10</combatPower>
+    <canArriveManhunter>false</canArriveManhunter>
+    <ecoSystemWeight>0.40</ecoSystemWeight>
+    <alternateGraphicChance>0.60</alternateGraphicChance>
+    <canOpenDoors>false</canOpenDoors>
+    <alternateGraphics>
+      <li>
+        <texPath>Things/Pawn/Animal/Rustbug/RustbugMithrium</texPath>
+      </li>
+      <li>
+        <texPath>Things/Pawn/Animal/Rustbug/RustbugSilver</texPath>
+      </li>
+    </alternateGraphics>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Rustbug/Rustbug</texPath>
+          <drawSize>1.1</drawSize>
+          <shaderType>Transparent</shaderType>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Rustbug/Rustbug_Dessicated</texPath>
+          <drawSize>1.1</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>DV_Monster_WildGolem</defName>
+    <label>wild golem</label>
+    <description>A large, hulking clay construct. Wild golems are naturally born from the roots of anima trees being sliced off of the main body, usually by underground herbivores. The roots essentially take the place of anima dolls, animating the dirt and clay around them to form a new body. These restless, orderless golems wander around without purpose, and default back to aggression as their main directive. Upon death, the golem splits into multiple "golemites".</description>
+    <statBases>
+      <MoveSpeed>2.75</MoveSpeed>
+      <ComfyTemperatureMin>-99</ComfyTemperatureMin>
+      <MarketValue>200</MarketValue>
+      <LeatherAmount>0</LeatherAmount>
+      <MeatAmount>0</MeatAmount>
+      <Flammability>2</Flammability>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+      <Wildness>0.2</Wildness>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+    </statBases>
+    <tools>
+      <li>
+        <label>clay-fist</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>22</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <soundMoving>Pawn_Golem_Moving</soundMoving>
+      <fleshType>DV_Fleshtype_MonsterGolem</fleshType>
+      <body>DV_Golemlike</body>
+      <baseHungerRate>1</baseHungerRate>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>3</baseHealthScale>
+      <lifeExpectancy>50</lifeExpectancy>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <foodType>None</foodType>
+      <bloodDef>DV_Filth_MonsterMud</bloodDef>
+      <trainability>None</trainability>
+      <isImmuneToInfections>true</isImmuneToInfections>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps>
+      <li Class="LTS_StonebornSiteGeneration.CompProperties_DeathEffects">
+        <spawnGroups>
+          <li>
+            <pawnKind>DV_Monster_WildGolemite</pawnKind>
+            <range>3~4</range>
+          </li>
+        </spawnGroups>
+        <pawnSpawnLaunchDistance>0.5</pawnSpawnLaunchDistance>
+        <filthDef>DV_Filth_MonsterMud</filthDef>
+        <filthLayersRange>0~3</filthLayersRange>
+        <filthRadius>2</filthRadius>
+        <vanish>True</vanish>
+        <effecterDef>DV_Damage_GolemVanish</effecterDef>
+        <extraItemList>
+          <li MayRequire="det.epochsgolems">
+            <thingDef>DV_AnimaLog</thingDef>
+            <countRange>1~5</countRange>
+            <dropChancePercent>20</dropChancePercent>
+          </li>
+          <li MayRequireAnyOf ="det.epochsgolems,det.epochspottery">
+            <thingDef>DV_Clay</thingDef>
+            <countRange>15~60</countRange>
+          </li>
+        </extraItemList>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>DV_Monster_WildGolem</defName>
+    <label>wild golem</label>
+    <race>DV_Monster_WildGolem</race>
+    <combatPower>120</combatPower>
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <canArriveManhunter>false</canArriveManhunter>
+    <ecoSystemWeight>0.40</ecoSystemWeight>
+    <canOpenDoors>false</canOpenDoors>
+    <chronologicalAgeRange>10~20</chronologicalAgeRange>
+    <overrideDeathOnDownedChance>1</overrideDeathOnDownedChance>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/WildGolem/WildGolem</texPath>
+          <drawSize>2.5</drawSize>
+          <drawOffset>(0,0,0.3)</drawOffset>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/WildGolem/WildGolem</texPath>
+          <drawSize>2</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>DV_Monster_WildGolemite</defName>
+    <label>wild golemite</label>
+    <description>A small clay construct, Golemites are either really small wild golems, or what remains of a destroyed larger golem. Larger wild golems, lacking any direction, tend to show parental instinct towards golemites, protecting them from danger.</description>
+    <statBases>
+      <MoveSpeed>4.9</MoveSpeed>
+      <ComfyTemperatureMin>-99</ComfyTemperatureMin>
+      <MarketValue>200</MarketValue>
+      <LeatherAmount>0</LeatherAmount>
+      <MeatAmount>0</MeatAmount>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+      <Wildness>0.2</Wildness>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+    </statBases>
+    <tools>
+      <li>
+        <label>headbutt</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <alwaysAwake>true</alwaysAwake>
+      <fleshType>DV_Fleshtype_MonsterGolem</fleshType>
+      <body>DV_Golemlike</body>
+      <baseHungerRate>0</baseHungerRate>
+      <baseBodySize>1.4</baseBodySize>
+      <baseHealthScale>1.2</baseHealthScale>
+      <lifeExpectancy>50</lifeExpectancy>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <foodType>None</foodType>
+      <bloodDef>DV_Filth_MonsterMud</bloodDef>
+      <trainability>None</trainability>
+      <isImmuneToInfections>true</isImmuneToInfections>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps>
+      <li Class="LTS_StonebornSiteGeneration.CompProperties_DeathEffects">
+        <filthDef>DV_Filth_MonsterMud</filthDef>
+        <filthLayersRange>0~3</filthLayersRange>
+        <filthRadius>1</filthRadius>
+        <vanish>True</vanish>
+        <effecterDef>DV_Damage_GolemVanish</effecterDef>
+        <extraItemList>
+          <li MayRequireAnyOf ="det.epochsgolems,det.epochspottery">
+            <thingDef>DV_Clay</thingDef>
+            <countRange>5~10</countRange>
+          </li>
+        </extraItemList>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>DV_Monster_WildGolemite</defName>
+    <label>wild golemite</label>
+    <race>DV_Monster_WildGolemite</race>
+    <combatPower>60</combatPower>
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <overrideDeathOnDownedChance>1</overrideDeathOnDownedChance>
+    <canArriveManhunter>false</canArriveManhunter>
+    <ecoSystemWeight>0.40</ecoSystemWeight>
+    <alternateGraphicChance>0.80</alternateGraphicChance>
+    <canOpenDoors>false</canOpenDoors>
+    <alternateGraphics>
+      <li>
+        <texPath>Things/Pawn/Animal/WildGolemite/WildGolemite1</texPath>
+      </li>
+      <li>
+        <texPath>Things/Pawn/Animal/WildGolemite/WildGolemite2</texPath>
+      </li>
+    </alternateGraphics>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/WildGolemite/WildGolemite1</texPath>
+          <drawSize>1.2</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/WildGolemite/WildGolemite1</texPath>
+          <drawSize>1.1</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef Abstract="True" ParentName="AnimalThingBase" Name="BaseMonsterHate">
+    <statBases>
+      <MoveSpeed>6.0</MoveSpeed>
+      <MarketValue>50</MarketValue>
+      <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+      <Wildness>0.75</Wildness>
+    </statBases>
+    <tools>
+      <li>
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>3.4</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>bladekick left</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>1.82</cooldownTime>
+        <linkedBodyPartsGroup>DV_BackLeftFoot</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+
+      <li>
+        <label>bladekick right</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>1.82</cooldownTime>
+        <linkedBodyPartsGroup>DV_BackRightFoot</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <race>
+      <body>DV_QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>0.2</baseBodySize>
+      <baseHungerRate>0.13</baseHungerRate>
+      <baseHealthScale>0.4</baseHealthScale>
+      <foodType>VegetarianRoughAnimal</foodType>
+      <leatherDef>Leather_Light</leatherDef>
+      <trainability>None</trainability>
+      <petness>0.08</petness>
+      <mateMtbHours>8</mateMtbHours>
+      <gestationPeriodDays>5.661</gestationPeriodDays>
+      <soundEating>Rodent_Eat</soundEating>
+      <litterSizeCurve>
+        <points>
+          <li>(1.0, 0)</li>
+          <li>(1.5, 1)</li>
+          <li>(2.0, 1)</li>
+          <li>(2.5, 0)</li>
+        </points>
+      </litterSizeCurve>
+      <lifeExpectancy>8</lifeExpectancy>
+      <manhunterOnDamageChance>0.8</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0.2</manhunterOnTameFailChance>
+      <lifeStageAges>
+        <li>
+          <def>AnimalBaby</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>AnimalJuvenile</def>
+          <minAge>0.1</minAge>
+        </li>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.2222</minAge>
+          <soundWounded>Pawn_Hare_Wounded</soundWounded>
+          <soundDeath>Pawn_Hare_Death</soundDeath>
+          <soundCall>Pawn_Hare_Call</soundCall>
+          <soundAngry>Pawn_Hare_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef Abstract="True" ParentName="AnimalKindBase" Name="BaseMonsterHarePawnkind">
+    <combatPower>60</combatPower>
+    <ecoSystemWeight>0.25</ecoSystemWeight>
+  </PawnKindDef>
+
+  <ThingDef ParentName="BaseMonsterHate">
+    <defName>DV_Monster_Switchrabbit</defName>
+    <label>switchrabbit</label>
+    <description>Small herbivorous mammals, native to vaults. Switchrabbits, also colloquially referred to as cave hares, are lagomorphs adapted to dwelling in dark, sparsely lit hallways and caverns. Despite their seemingly passive demeanor, when put in a life or death scenario, switchrabbits extend bony blades out of their hindfeet; combined with their viciousness in combat, they're able to decapitate even experienced trackers.</description>
+    <uiIconScale>1.5</uiIconScale>
+    <race>
+      <headPosPerRotation>
+        <li>(0.0, 0, 0.07)</li>
+        <li>(0.19, 0, 0)</li>
+        <li>(0.0, 0, -0.07)</li>
+        <li>(-0.19, 0, 0)</li>
+      </headPosPerRotation>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="BaseMonsterHarePawnkind">
+    <defName>DV_Monster_Switchrabbit</defName>
+    <label>switchrabbit</label>
+    <race>DV_Monster_Switchrabbit</race>
+    <canArriveManhunter>false</canArriveManhunter>
+    <alternateGraphicChance>0.5</alternateGraphicChance>
+    <canOpenDoors>false</canOpenDoors>
+    <alternateGraphics>
+      <li>
+        <texPath>Things/Pawn/Animal/Switchrabbit/Switchrabbit2</texPath>
+      </li>
+    </alternateGraphics>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Switchrabbit/Switchrabbit</texPath>
+          <drawSize>0.7</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Switchrabbit/Switchrabbit_Dessicated</texPath>
+          <drawSize>0.7</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Switchrabbit/Switchrabbit</texPath>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Switchrabbit/Switchrabbit_Dessicated</texPath>
+          <drawSize>1</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Switchrabbit/Switchrabbit</texPath>
+          <drawSize>1.15</drawSize>
+          <shadowData>
+            <volume>(0.32, 0.35, 0.32)</volume>
+            <offset>(0,0,0)</offset>
+          </shadowData>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Switchrabbit/Switchrabbit_Dessicated</texPath>
+          <drawSize>1.15</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="BasePawn" Name="DV_BaseKnyfevyn" Abstract="True">
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <PsychicSensitivity>2</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+      <Flammability>0</Flammability>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin>
+      <ComfyTemperatureMax>250</ComfyTemperatureMax>
+      <MeatAmount>0</MeatAmount>
+      <ArmorRating_Heat>2.00</ArmorRating_Heat>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+    </statBases>
+    <receivesSignals>true</receivesSignals>
+    <tradeability>None</tradeability>
+    <race>
+      <thinkTreeMain>Mechanoid</thinkTreeMain>
+      <fleshType>Mechanoid</fleshType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <foodType>None</foodType>
+      <lifeExpectancy>800</lifeExpectancy>
+      <bloodDef>Filth_MachineBits</bloodDef>
+      <soundCallIntervalRange>1000~2000</soundCallIntervalRange>
+      <canFlyInVacuum>true</canFlyInVacuum>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef Name="DV_BaseKnyfevynKind" Abstract="True">
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <aiAvoidCover>true</aiAvoidCover>
+    <destroyGearOnDrop>true</destroyGearOnDrop>
+    <canStrip>false</canStrip>
+    <minGenerationAge>200</minGenerationAge>
+    <forceNormalGearQuality>true</forceNormalGearQuality>
+  </PawnKindDef>
+
+  <ThingDef ParentName="DV_BaseKnyfevyn" Name="DV_BaseAcolyte" Abstract="True">
+    <statBases>
+      <MoveSpeed>5</MoveSpeed>
+      <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <intelligence>ToolUser</intelligence>
+      <baseBodySize>1.0</baseBodySize>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts>
+      <Steel>15</Steel>
+    </butcherProducts>
+    <comps>
+      <li Class="LTS_StonebornSiteGeneration.CompProperties_DeathEffects">
+        <effecterDef>DV_KnyfevynBanish_Acolyte</effecterDef>
+        <filthDef>Filth_MachineBits</filthDef>
+        <filthLayersRange>0~2</filthLayersRange>
+        <filthRadius>1</filthRadius>
+        <vanish>True</vanish>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="DV_BaseAcolyte">
+    <defName>DV_Monster_KnyfevynAcolyte</defName>
+    <label>possessed acolyte</label>
+    <description>The skeletal remains a vile, ancient warrior, carapaced in a set of corroded power armour. Despite their death centuries ago, a cruel psychic presence still clings to the armaments, animating them to inflict further suffering.</description>
+    <tools>
+      <li>
+        <label>left fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12.0</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>right fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12.0</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+      <body>Human</body>
+      <baseHealthScale>1.6</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="DV_BaseKnyfevynKind">
+    <defName>DV_Monster_KnyfevynAcolyte</defName>
+    <label>possessed acolyte</label>
+    <race>DV_Monster_KnyfevynAcolyte</race>
+    <combatPower>190</combatPower>
+    <alternateGraphicChance>0.4</alternateGraphicChance>
+    <canOpenDoors>false</canOpenDoors>
+    <alternateGraphics>
+      <li>
+        <texPath>Things/Pawn/Animal/KnyfevynAcolyte/KnyfevynAcolyte2</texPath>
+      </li>
+    </alternateGraphics>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/KnyfevynAcolyte/KnyfevynAcolyte</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.7</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.8, 0.4)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponMoney>9999~9999</weaponMoney>
+    <weaponTags>
+      <li>DV_KnyfevynWeapon_Melee</li>
+    </weaponTags>
+    <techHediffsChance>1</techHediffsChance>
+    <techHediffsMoney>9999~9999</techHediffsMoney>
+  </PawnKindDef>
+
+  <ThingDef ParentName="DV_BaseAcolyte">
+    <defName>DV_Monster_KnyfevynAdept</defName>
+    <label>possessed adept</label>
+    <description>The skeletal remains a vile, ancient warrior, carapaced in a set of corroded power armour. Despite their death centuries ago, a cruel psychic presence still clings to the armaments, animating them to inflict further suffering.</description>
+    <tools>
+      <li>
+        <label>left fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12.0</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>right fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12.0</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+      <body>Human</body>
+      <baseHealthScale>2</baseHealthScale>
+    </race>
+    <comps Inherit="False">
+      <li Class="LTS_StonebornSiteGeneration.CompProperties_DeathEffects">
+        <effecterDef>DV_KnyfevynBanish_Adept</effecterDef>
+        <filthDef>Filth_MachineBits</filthDef>
+        <filthLayersRange>0~2</filthLayersRange>
+        <filthRadius>1</filthRadius>
+        <vanish>True</vanish>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="DV_BaseKnyfevynKind">
+    <defName>DV_Monster_KnyfevynAdept</defName>
+    <label>possessed adept</label>
+    <race>DV_Monster_KnyfevynAdept</race>
+    <combatPower>190</combatPower>
+    <canOpenDoors>false</canOpenDoors>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/KnyfevynAdept/KnyfevynAdept</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.7</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.8, 0.4)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponMoney>9999~9999</weaponMoney>
+    <weaponTags>
+      <li>DV_KnyfevynWeapon_Ranged</li>
+    </weaponTags>
+    <techHediffsChance>1</techHediffsChance>
+    <techHediffsMoney>9999~9999</techHediffsMoney>
+  </PawnKindDef>
+
+  <ThingDef ParentName="DV_BaseAcolyte">
+    <defName>DV_Monster_KnyfevynExemplar</defName>
+    <label>possessed exemplar</label>
+    <description>The skeletal remains a vile, ancient warrior, carapaced in a set of corroded power armour. Despite their death centuries ago, a cruel psychic presence still clings to the armaments, animating them to inflict further suffering.\n\nThis suit in particular is adorned with with the gilded accents and ornementation of a knyfevyn exemplar, and seems to crackle with psychic potential.</description>
+    <statBases>
+      <MoveSpeed>6</MoveSpeed>
+      <MeleeDodgeChance>0.75</MeleeDodgeChance>
+      <MeleeHitChance>2</MeleeHitChance>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.70</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.2</ArmorRating_Heat>
+    </statBases>
+    <tools>
+      <li>
+        <label>left fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>16.0</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>right fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>16.0</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+      <body>Human</body>
+      <baseHealthScale>3.2</baseHealthScale>
+    </race>
+    <comps Inherit="False">
+      <li Class="LTS_StonebornSiteGeneration.CompProperties_DeathEffects">
+        <effecterDef>DV_KnyfevynBanish_Exemplar</effecterDef>
+        <filthDef>Filth_MachineBits</filthDef>
+        <filthLayersRange>0~2</filthLayersRange>
+        <filthRadius>1</filthRadius>
+        <vanish>True</vanish>
+		<extraItemList>
+          <li>
+            <thingDef>DV_Exemplar_AmuletOfIllyavrith</thingDef>
+            <countRange>1</countRange>
+            <dropChancePercent>50</dropChancePercent>
+			<exclusionaryTag>BossLoot</exclusionaryTag>
+          </li>
+          <li>
+            <thingDef>LTS_Apparel_Exemplar_DimensionalBag</thingDef>
+            <countRange>1</countRange>
+			<exclusionaryTag>BossLoot</exclusionaryTag>
+          </li>
+        </extraItemList>
+      </li>
+      <li Class="CompProperties_LetterOnRevealed">
+        <label>The Exemplar</label>
+        <text>Emerging with a graceful yet unnatural gait from the gloom, an ornately adorned warrior, crackling with psychic power makes himself known.\n\nYour colonists' eyes dart across the figure: faces, twisted in pain, sewn together forming a grand, tattered cloak. Glistening yet ruined gold accents lining the fine armor.\n\nAn Exemplar of the long-dead knyfevyn stands before you, glaive in hand, ready for combat, as he was in ages past.</text>
+        <letterDef>ThreatBig</letterDef>
+      </li>
+      <li Class="CompProperties_Effecter">
+        <effecterDef>DV_ExemplarAttached</effecterDef>
+      </li>
+      <li Class="LTS_StonebornSiteGeneration.CompProperties_RoamingEncounterLeader">
+        <roamIntervalTicks>3600</roamIntervalTicks>
+        <positionRadius>6</positionRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="DV_BaseKnyfevynKind">
+    <defName>DV_Monster_KnyfevynExemplar</defName>
+    <label>possessed exemplar</label>
+    <race>DV_Monster_KnyfevynExemplar</race>
+    <combatPower>190</combatPower>
+    <canOpenDoors>true</canOpenDoors>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/KnyfevynExemplar/KnyfevynExemplar</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.8</drawSize>
+          <drawOffset>(0,0,0.4)</drawOffset>
+          <shadowData>
+            <volume>(0.4, 0.8, 0.4)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponMoney>9999~9999</weaponMoney>
+    <weaponTags>
+      <li>DV_KnyfevynWeapon_MeleeStrong</li>
+    </weaponTags>
+    <techHediffsChance>1</techHediffsChance>
+    <techHediffsMoney>9999~9999</techHediffsMoney>
+    <abilities>
+      <li>DV_Exemplar_SkipAway</li>
+      <li>DV_Exemplar_Firebolts</li>
+      <li>DV_Exemplar_PsychicBlast</li>
+      <li>DV_Exemplar_Dash</li>
+    </abilities>
+  </PawnKindDef>
+
+  <!--================================================ -->
+
+  <ThingDef ParentName="BasePawn" Name="DV_BaseAutomaton" Abstract="True">
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+      <Flammability>0</Flammability>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin>
+      <ComfyTemperatureMax>250</ComfyTemperatureMax>
+      <MeatAmount>0</MeatAmount>
+      <ArmorRating_Heat>2.00</ArmorRating_Heat>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+      <MoveSpeed>5</MoveSpeed>
+      <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+    </statBases>
+    <receivesSignals>true</receivesSignals>
+    <tradeability>None</tradeability>
+    <race>
+      <thinkTreeMain>Mechanoid</thinkTreeMain>
+      <fleshType>Mechanoid</fleshType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <foodType>None</foodType>
+      <lifeExpectancy>1000</lifeExpectancy>
+      <bloodDef>Filth_MachineBits</bloodDef>
+      <soundCallIntervalRange>1000~2000</soundCallIntervalRange>
+      <canFlyInVacuum>true</canFlyInVacuum>
+      <intelligence>ToolUser</intelligence>
+      <baseBodySize>1.0</baseBodySize>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <comps>
+      <li Class="LTS_StonebornSiteGeneration.CompProperties_DeathEffects">
+        <effecterDef>DV_AutomatonDestroyed</effecterDef>
+        <filthDef>Filth_MachineBits</filthDef>
+        <filthLayersRange>0~2</filthLayersRange>
+        <filthRadius>1</filthRadius>
+        <vanish>True</vanish>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef Name="DV_BaseAutomatonKind" Abstract="True">
+    <defaultFactionDef>DV_DungeonMonsters</defaultFactionDef>
+    <aiAvoidCover>true</aiAvoidCover>
+    <destroyGearOnDrop>true</destroyGearOnDrop>
+    <canStrip>false</canStrip>
+    <minGenerationAge>200</minGenerationAge>
+    <forceNormalGearQuality>true</forceNormalGearQuality>
+  </PawnKindDef>
+
+
+  <ThingDef ParentName="DV_BaseAcolyte">
+    <defName>DV_Automaton_Autognome</defName>
+    <label>autognome</label>
+    <description>Fast human-sized combat mechanoids built for medium and long-range combat. Their bodies are light, making them vulnerable targets at close range - especially in melee combat.</description>
+    <tools>
+      <li>
+        <label>right welder</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>left sawblade</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>18</power>
+        <cooldownTime>1.6</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>2.2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+      <body>Human</body>
+      <baseHealthScale>1.6</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="DV_BaseKnyfevynKind">
+    <defName>DV_Automaton_Autognome</defName>
+    <label>autognome</label>
+    <race>DV_Automaton_Autognome</race>
+    <combatPower>80</combatPower>
+    <canOpenDoors>false</canOpenDoors>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Autognome/Autognome</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.4</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.8, 0.4)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

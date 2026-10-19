@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>DV_Footwear_RocketBoots</defName>
+    <label>rocket boots</label>
+    <description>A pair of advanced steel-reinforced rocket jumpboots. Due to their weight, they slow down the wearer.</description>
+    <graphicData>
+      <texPath>Things/Footwear/RocketBoots</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <tradeability>Sellable</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <stuffCategories>
+      <li>Leathery</li>
+    </stuffCategories>
+    <costStuffCount>50</costStuffCount>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>6800</WorkToMake>
+      <Mass>3</Mass>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.15</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.10</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>6</EquipDelay>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardQualitySuper</li>
+    </thingSetMakerTags>
+    <costList>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Steel>35</Steel>
+      <Chemfuel>20</Chemfuel>
+    </costList>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.1</MoveSpeed>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li MayRequire="vanillaexpanded.vappe">VAE_BootsAndGloves</li>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <abilities>
+        <li>DV_RocketBoots_Boost</li>
+      </abilities>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Feet</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Middle</li>
+      </layers>
+      <tags>
+        <li>SpacerMilitary</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>DV_Research_BattleEquipment</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <colorGenerator Class="ColorGenerator_StandardApparel"/>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>DV_Apparel_AbsorptionShield</defName>
+    <label>absorption shield</label>
+    <description>A heavy duty shield belt designed by the stoneborn. It not only boasts a larger shield capacitor than a standard shield belt, it also allows projectiles to exit its field while still preventing them from entering. However, these modifications have made the components in it unstable, causing it to release an EMP blast upon breaking. This can lead to a chain reaction of breaking shields, but such concerns are nothing to worry about if the shield is too strong to break in the first place.</description>
+    <thingClass>Apparel</thingClass>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/Belts/AbsorptionShield</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Normal</tickerType>
+    <techLevel>Spacer</techLevel>
+    <statBases>
+      <Mass>3</Mass>
+      <Flammability>0</Flammability>
+      <EquipDelay>2.5</EquipDelay>
+      <EnergyShieldEnergyMax>2.5</EnergyShieldEnergyMax>
+      <EnergyShieldRechargeRate>0.05</EnergyShieldRechargeRate>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardQualitySuper</li>
+    </thingSetMakerTags>
+    <costList>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <Steel>75</Steel>
+      <Plasteel>30</Plasteel>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedBelt</unfinishedThingDef>
+      <researchPrerequisite>DV_Research_BattleEquipment</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <useIngredientsForColor>false</useIngredientsForColor>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>300</displayPriority>
+    </recipeMaker>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>BeltDefense</li>
+      </tags>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.33,0.33,0.33,1)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.65,0.65,0.65,1)</only>
+        </li>
+        <li>
+          <weight>6</weight>
+          <min>(0.3,0.3,0.3,1)</min>
+          <max>(0.5,0.5,0.5,1)</max>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.9,0.9,0.9,1)</only>
+        </li>
+      </options>
+    </colorGenerator>
+    <comps>
+      <li Class="EBSGFramework.CompProperties_ShieldEquipment">
+        <energyPerDamageModifier>0.03</energyPerDamageModifier>
+        <resetDelay>3200</resetDelay>
+
+        <blocksMeleeDamage>false</blocksMeleeDamage>
+        <blocksExplosions>true</blocksExplosions>
+        <blocksRangedDamage>true</blocksRangedDamage>
+
+        <shatterOn>
+          <li>Bomb</li>
+          <li>EMP</li>
+        </shatterOn>
+
+        <shieldBreakExplosion>
+          <damageDef>EMP</damageDef>
+          <radius>2.9</radius>
+        </shieldBreakExplosion>
+
+        <absorbFleck>ExplosionFlash</absorbFleck>
+        <breakFleck>ExplosionFlash</breakFleck>
+        <shieldBreakEffecter>Shield_Break</shieldBreakEffecter>
+
+        <absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+        <resetSound>EnergyShield_Reset</resetSound>
+
+        <displayGizmo>true</displayGizmo>
+        <gizmoTitle>Absorption Shield</gizmoTitle>
+        <gizmoTip>A powerful shield belt that can absorb up to 250 damage, or more.</gizmoTip>
+
+        <onlyRenderWhenDrafted>true</onlyRenderWhenDrafted>
+        <minDrawSize>1.5</minDrawSize>
+        <maxDrawSize>1.8</maxDrawSize>
+        <scaleWithOwner>true</scaleWithOwner>
+        <spinning>false</spinning>
+
+        <graphicData>
+          <texPath>Things/Other/AbsorptionShield</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(1, 1, 1, 0.8)</color>
+        </graphicData>
+      </li>
+    </comps>
+    <allowedArchonexusCount>1</allowedArchonexusCount>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>LTS_Apparel_FlarePack</defName>
+    <label>chemlight belt</label>
+    <description>A belt of chemlight flares that can be thrown to temporarily light up an area.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeability>Sellable</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <mergeVerbGizmos>false</mergeVerbGizmos>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/Belts/ChemlightBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+	  <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <comps>
+      <!--<li Class="CompProperties_DisruptorFlarePack">
+        <checkInterval>60</checkInterval>
+        <fieldRadius>8.9</fieldRadius>
+        <durationSeconds>30</durationSeconds>
+      </li>-->
+      <li Class="CompProperties_ApparelReloadable">
+        <hotKey>Misc4</hotKey>
+        <soundReload>Standard_Reload</soundReload>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <maxCharges>12</maxCharges>
+        <ammoDef>Chemfuel</ammoDef>
+        <ammoCountPerCharge>2</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <chargeNoun>chemlights</chargeNoun>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>Verb_LaunchProjectileStatic</verbClass>
+        <label>deploy chemlight</label>
+        <defaultProjectile>LTS_Grenade_Flare</defaultProjectile>
+        <warmupTime>0.5</warmupTime>
+        <range>14.9</range>
+        <burstShotCount>1</burstShotCount>
+        <onlyManualCast>true</onlyManualCast>
+        <hasStandardCommand>true</hasStandardCommand>
+        <targetable>true</targetable>
+        <violent>false</violent>
+        <targetParams>
+          <canTargetPawns>false</canTargetPawns>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <soundCast>ThrowGrenade</soundCast>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+        <canGoWild>false</canGoWild>
+        <!--<explosionRadiusRingColor>(0.8, 0.8, 0.4, 1)</explosionRadiusRingColor>-->        <!-- Keep in sync with PlaceWorker_GlowRadius.RingColor -->
+      </li>
+    </verbs>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedPack</unfinishedThingDef>
+      <researchPrerequisite>BiofuelRefining</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <useIngredientsForColor>false</useIngredientsForColor>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>30</displayPriority>
+    </recipeMaker>
+    <costList>
+      <ComponentIndustrial>1</ComponentIndustrial>
+      <Chemfuel>24</Chemfuel>
+    </costList>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <WorkToMake>7200</WorkToMake>
+      <Mass>3</Mass>
+      <Flammability>0.4</Flammability>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <!--
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/DisruptorFlarePack/DisruptorFlarePack</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <offset>(0,-0.15)</offset>
+        </north>
+        <south>
+          <offset>(0,-0.15)</offset>
+        </south>
+        <east>
+          <offset>(-0.35,-0.1)</offset>
+          <thin><offset>(0.05,0)</offset></thin>
+          <hulk><offset>(-0.15,0)</offset></hulk>
+          <fat> <offset>(-0.20,0)</offset></fat>
+        </east>
+        <west>
+          <offset>(0.35,-0.1)</offset>
+          <thin><offset>(-0.05,0)</offset></thin>
+          <hulk><offset>(0.15,0)</offset></hulk>
+          <fat> <offset>(0.20,0)</offset></fat>
+        </west>
+        <male>  <scale>(0.4,0.4)</scale></male>
+        <female><scale>(0.4,0.4)</scale></female>
+        <thin>  <scale>(0.35,0.35)</scale></thin>
+        <hulk>  <scale>(0.45,0.45)</scale></hulk>
+        <fat>   <scale>(0.45,0.45)</scale></fat>
+      </wornGraphicData>
+      -->
+    </apparel>
+    <allowedArchonexusCount>1</allowedArchonexusCount>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.463,0.192,0.224,1)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.094,0.255,0.475,1)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.349,0.412,0.243,1)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.639,0.514,0.192,1)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LTS_Grenade_Flare</defName>
+    <label>chemlight</label>
+    <graphicData>
+      <texPath>Things/Projectiles/LTS_FlareOff</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <thingClass>LTS_StonebornSiteGeneration.Projectile_SpawnsThingLauncherColoured</thingClass>
+    <projectile>
+      <speed>20</speed>
+      <arcHeightFactor>1.0</arcHeightFactor>
+      <spinRate>2</spinRate>
+      <!--<landedEffecter>DisruptorFlareLanded</landedEffecter>-->
+      <spawnsThingDef>LTS_Flare</spawnsThingDef>
+      <useGraphicClass>true</useGraphicClass>
+    </projectile>
+    <comps>
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>LTS_Flare</defName>
+    <label>chemlight</label>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Projectiles/LTS_Flare</texPath>
+      <shaderType>Transparent</shaderType>
+      <onGroundRandomRotateAngle>360</onGroundRandomRotateAngle>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <selectable>false</selectable>
+    <tickerType>Normal</tickerType>
+    <thingClass>ThingWithComps</thingClass>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <comps>
+      <li Class="CompProperties_DestroyAfterDelay">
+        <delayTicks>14400</delayTicks>
+        <displayCountdownOnLabel>true</displayCountdownOnLabel>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+      </li>
+	  <li Class="LTS_StonebornSiteGeneration.CompProperties_Chemlight">
+		<filthDef>LTS_Filth_ExpendedFlare</filthDef>
+	  </li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>LTS_Apparel_ElectrothornPack</defName>
+    <label>electrothorn pack</label>
+    <description>A utility pack that shoots disruptor flares. On impact, the flare burns a capsule of bioferrite, which creates a bright flash and a local psychic disruption. This stuns psychically sensitive creatures, revealing those that are invisible, and reducing their consciousness and movement speed for a short while. Afterwards, the flare continues to burn, lighting up a wide area for some time.</description>
+    <techLevel>Industrial</techLevel>
+    <mergeVerbGizmos>false</mergeVerbGizmos>
+    <graphicData>
+      <texPath>Things/Pawn/Apparel/ElectrothornPack/ElectrothornPack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.7,0.7)</drawSize>
+    </graphicData>
+    <comps>
+	  <li Class="LTS_StonebornSiteGeneration.LTS_CompProperties_ThornApparel">
+        <damageFloat>5</damageFloat>
+        <damageDef>Burn</damageDef>
+        <!--<soundDef></soundDef>-->
+		<affectsRangedAttacks>false</affectsRangedAttacks>
+		<damagePenetration>0.2</damagePenetration>
+      </li>
+    </comps>
+	<recipeMaker>
+      <unfinishedThingDef>UnfinishedPack</unfinishedThingDef>
+      <researchPrerequisite>DisruptorFlares</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <useIngredientsForColor>false</useIngredientsForColor>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>30</displayPriority>
+    </recipeMaker>
+    <costList>
+      <ComponentIndustrial>1</ComponentIndustrial>
+      <Bioferrite>30</Bioferrite>
+    </costList>
+    <!--<tickerType>Normal</tickerType>-->
+    <statBases>
+      <WorkToMake>7200</WorkToMake>
+      <Mass>3</Mass>
+      <Flammability>0.4</Flammability>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Apparel/ElectrothornPack/ElectrothornPack</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <offset>(0,0)</offset>
+        </north>
+        <south>
+          <offset>(0,0.15)</offset>
+        </south>
+        <east>
+          <offset>(-0.35,-0.1)</offset>
+          <thin><offset>(0.05,0)</offset></thin>
+          <hulk><offset>(-0.15,0)</offset></hulk>
+          <fat> <offset>(-0.20,0)</offset></fat>
+        </east>
+        <west>
+          <offset>(0.35,-0.1)</offset>
+          <thin><offset>(-0.05,0)</offset></thin>
+          <hulk><offset>(0.15,0)</offset></hulk>
+          <fat> <offset>(0.20,0)</offset></fat>
+        </west>
+        <male>  <scale>0.8</scale></male>
+        <female><scale>0.8</scale></female>
+        <thin>  <scale>0.7</scale></thin>
+        <hulk>  <scale>0.9</scale></hulk>
+        <fat>   <scale>0.9</scale></fat>
+      </wornGraphicData>
+    </apparel>
+    <allowedArchonexusCount>1</allowedArchonexusCount>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+  </ThingDef>
+  
+  <ThingDef Name="LTS_ApparelUnmakeableBase" ParentName="ApparelNoQualityBase" Abstract="True">
+    <apparel>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+	  <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+	  <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+	  <careIfWornByCorpse>false</careIfWornByCorpse>
+    </apparel>
+	<generateAllowChance>0</generateAllowChance>
+	<tradeTags Inherit="False" />
+  </ThingDef>
+  
+  <ThingDef ParentName="LTS_ApparelUnmakeableBase">
+    <defName>LTS_Apparel_Exemplar_DimensionalBag</defName>
+    <label>dimensional bag</label>
+    <description>A portable gateway to a pocket dimension, used for storing items. Its inner workings are a mystery to all human minds.</description>
+    <techLevel>Archotech</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Equipment/Loot/Exemplar/Exemplar_DimensionalBag</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <costList>
+      <Leather_Human>30</Leather_Human>
+      <Plasteel>10</Plasteel>
+	  <Gold>10</Gold>
+    </costList>
+	<equippedStatOffsets>
+		<CarryingCapacity>500</CarryingCapacity>
+		<VEF_MassCarryCapacity>500</VEF_MassCarryCapacity>
+	</equippedStatOffsets>
+    <statBases>
+      <Mass>0.5</Mass>
+      <Flammability>0</Flammability>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+    <allowedArchonexusCount>1</allowedArchonexusCount>
+  </ThingDef>
+  
+</Defs>

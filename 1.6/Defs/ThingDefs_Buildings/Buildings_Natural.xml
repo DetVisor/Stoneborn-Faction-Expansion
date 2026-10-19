@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase" Name="LTS_ChasmBase" Abstract="True">
+    <label>chasm</label>
+    <description>A rocky chasm that extends deep into the earth.</description>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <drawerType>RealtimeOnly</drawerType>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <canOverlapZones>false</canOverlapZones>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Impassable</passability>
+    <building>
+      <deconstructible>false</deconstructible>
+      <isTargetable>false</isTargetable>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+  </ThingDef>
+  
+  
+  
+  <ThingDef ParentName="LTS_ChasmBase">
+    <defName>LTS_Chasm4x2c</defName>
+    <size>(4, 2)</size>
+    <rotatable>true</rotatable>
+    <graphicData>
+      <texPath>Things/Building/Natural/Chasm4x2</texPath>
+      <!--<graphicClass>Graphic_Multi_AgeSecs</graphicClass>-->
+	  <graphicClass>Graphic_Random</graphicClass>
+      <!--<shaderType>EndlessPit</shaderType>-->
+      <drawSize>(4, 2)</drawSize>
+      <!--<shaderParameters>
+        <_NoiseTex>/Things/Mote/SoftNoise</_NoiseTex>
+      </shaderParameters>-->
+    </graphicData>
+  </ThingDef>
+  
+  <ThingDef ParentName="LTS_ChasmBase">
+    <defName>LTS_Chasm3x3c</defName>
+    <size>(3, 3)</size>
+    <graphicData>
+      <texPath>Things/Building/Natural/Chasm3x3</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(3, 3)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

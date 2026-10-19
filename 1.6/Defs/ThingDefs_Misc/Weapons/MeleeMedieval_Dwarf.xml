@@ -15,6 +15,9 @@
             <WorkToMake>12000</WorkToMake>
             <Mass>2.2</Mass>
         </statBases>
+		<equippedStatOffsets>
+		    <MiningSpeed>0.05</MiningSpeed>
+		</equippedStatOffsets>
         <recipeMaker>
             <researchPrerequisite>DV_Research_GreatWeapons</researchPrerequisite>
             <skillRequirements>

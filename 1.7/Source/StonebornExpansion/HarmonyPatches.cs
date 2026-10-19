@@ -1,0 +1,30 @@
+﻿using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace StonebornExpansion;
+
+public class StonebornExpansionPatches : Mod
+{
+    public Harmony harmonyInstance;
+
+    public StonebornExpansionPatches(ModContentPack content) : base(content)
+    {
+        harmonyInstance = new Harmony(id: "rimworld.detvisor.stonebornexpansion.main");
+        harmonyInstance.PatchAll();
+    }
+}
+
+[HarmonyPatch(typeof(CompCreatesInfestations), nameof(CompCreatesInfestations.CanCreateInfestationNow), MethodType.Getter)]
+public static class CompCreatesInfestations_CanCreateInfestationNow
+{
+    public static void Postfix(CompCreatesInfestations __instance, ref bool __result)
+    {
+        CompAutoDrill comp = __instance.parent.TryGetComp<CompAutoDrill>();
+
+        if (comp is { usedLastTick: false })
+        {
+            __result = false;
+        }
+    }
+}

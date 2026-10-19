@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="MiningSpeed"]/parts</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MiningSpeed"]</xpath>
+      <value>
+        <parts />
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="MiningSpeed"]/parts</xpath>
+    <value>
+      <li Class="VEF.Things.StatPart_Quality_Offset_AsPercentage">
+        <offsetAwful>-0.03</offsetAwful>
+        <offsetPoor>-0.02</offsetPoor>
+        <offsetNormal>0.00</offsetNormal>
+        <offsetGood>0.02</offsetGood>
+        <offsetExcellent>0.04</offsetExcellent>
+        <offsetMasterwork>0.06</offsetMasterwork>
+        <offsetLegendary>0.07</offsetLegendary>
+        <thingDefs>
+          <li>DV_MeleeWeapon_Warpick</li>
+		  <li>DV_MeleeWeapon_Naildriver</li>
+        </thingDefs>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>
