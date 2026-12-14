@@ -1,38 +1,17 @@
 ﻿using HarmonyLib;
-using KCSG;
-using Mono.Cecil;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.NetworkInformation;
-using System.Reflection.Emit;
-using System.Resources;
-using System.Security.Cryptography;
-using System.Security.Policy;
 using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
-//using UnityEngine.Windows;
-using VEF;
-using VEF.AnimalBehaviours;
 using VEF.Apparels;
-using VEF.Weapons;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
-using Verse.Grammar;
-using Verse.Noise;
 using Verse.Sound;
-using static HarmonyLib.Code;
-using static RimWorld.ColonistBar;
-using static System.Collections.Specialized.BitVector32;
-//using static UnityEngine.GraphicsBuffer;
-//using static UnityEngine.Scripting.GarbageCollector;
-using static VEF.Graphics.TaggedDefProperties;
 
 namespace LTS_StonebornSiteGeneration
 {
@@ -175,7 +154,7 @@ namespace LTS_StonebornSiteGeneration
                 return analysisDetails != null && analysisDetails.Satisfied;
             }).Count() > 0) //end of if statement
             {
-                Log.Message("Container generated with analyzed techscroll. Regenerating.");
+                //Log.Message("Container generated with analyzed techscroll. Regenerating.");
                 outThings.Clear();
                 outThings.AddRange(__instance.Generate(parms));
             }
@@ -209,6 +188,7 @@ namespace LTS_StonebornSiteGeneration
             __result *= ___pawn.GetStatValue(LTS_SFE_DefOf.LTS_SFE_HungerRateFactor);
         }
     }
+
 
 
 
@@ -720,7 +700,7 @@ namespace LTS_StonebornSiteGeneration
             {
                 pawn.SetFaction(user.Faction);
                 pawn.relations.AddDirectRelation(PawnRelationDefOf.Bond, user);//goes both ways, even if it doesn't show up in
-            }//add the intelligent attack skill to the goreflea
+            }
         }
     }
     public class CompProperties_MonsterBox : CompProperties
@@ -2076,25 +2056,6 @@ namespace LTS_StonebornSiteGeneration
         //    }
         //}
     }
-    //public class EmergingDrillShuttle : GroundSpawner
-    //{
-    //    protected override void Spawn(Map map, IntVec3 loc)
-    //    {
-    //        if (!map.IsPocketMap)
-    //        {
-    //            Quest quest = Find.QuestManager.QuestsListForReading.FirstOrDefault(q => q.QuestLookTargets.Contains(this));
-    //            if (quest != null)//if this isn't the return shuttle
-    //            {
-    //                quest.Notify_SignalReceived(new Signal("Quest" + quest.id + ".ShuttleArrived"));//when emerging done, send signal for quest to spawn shuttle
-    //            }
-    //        }
-    //        else
-    //        {
-    //            //find quest
-    //            //Spawn shuttle stored in quest
-    //        }
-    //    }
-    //}
     public class DrillShuttleIncoming : ShuttleIncoming
     {
         public override void SpawnSetup(Map map, bool respawningAfterLoad)

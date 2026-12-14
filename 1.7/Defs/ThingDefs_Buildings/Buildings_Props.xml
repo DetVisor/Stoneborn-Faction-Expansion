@@ -879,6 +879,7 @@
 			<volume>(0.76,0.3,0.15)</volume>
 			<offset>(0,0,-0.39)</offset>
 		  </shadowData>
+		  <drawOffset>0,0,0.2</drawOffset>
 		</graphicData>
 		<defaultPlacingRot>East</defaultPlacingRot>
 		<rotatable>true</rotatable>
@@ -907,6 +908,7 @@
 		  <texPath>Things/Building/Ruins/Dwarven_Minecarts/Minecart_Steel</texPath>
 		  <graphicClass>Graphic_Multi</graphicClass>
 		  <drawSize>(3,3)</drawSize>
+		  <drawOffset>0,0,0.2</drawOffset>
 		</graphicData>
 		<defaultPlacingRot>East</defaultPlacingRot>
 		<rotatable>true</rotatable>
@@ -939,6 +941,7 @@
 			<volume>(0.76,0.3,0.15)</volume>
 			<offset>(0,0,-0.39)</offset>
 		  </shadowData>
+		  <drawOffset>0,0,0.2</drawOffset>
 		</graphicData>
 		<defaultPlacingRot>East</defaultPlacingRot>
 		<rotatable>true</rotatable>
@@ -971,6 +974,7 @@
 			<volume>(0.76,0.3,0.15)</volume>
 			<offset>(0,0,-0.39)</offset>
 		  </shadowData>
+		  <drawOffset>0,0,0.2</drawOffset>
 		</graphicData>
 		<defaultPlacingRot>East</defaultPlacingRot>
 		<rotatable>true</rotatable>
@@ -1003,6 +1007,7 @@
 			<volume>(0.76,0.3,0.15)</volume>
 			<offset>(0,0,-0.39)</offset>
 		  </shadowData>
+		  <drawOffset>0,0,0.2</drawOffset>
 		</graphicData>
 		<defaultPlacingRot>East</defaultPlacingRot>
 		<rotatable>true</rotatable>
@@ -1035,6 +1040,7 @@
 			<volume>(0.76,0.3,0.15)</volume>
 			<offset>(0,0,-0.39)</offset>
 		  </shadowData>
+		  <drawOffset>0,0,0.2</drawOffset>
 		</graphicData>
 		<defaultPlacingRot>East</defaultPlacingRot>
 		<rotatable>true</rotatable>

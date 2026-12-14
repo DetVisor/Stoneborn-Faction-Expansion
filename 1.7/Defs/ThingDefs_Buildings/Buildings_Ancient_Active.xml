@@ -364,7 +364,7 @@
       <openingEffect>DV_HermeticCanisterOpened</openingEffect>
     </building>
     <comps>
-      <li MayRequire="Ludeon.RimWorld.Ideology" Class="CompProperties_Hackable">
+      <li Class="CompProperties_Hackable">
         <defence>800</defence>        <!-- ~ 1 hour for 10 intellect hacker -->
         <effectHacking>HackingTerminal</effectHacking>
       </li>
