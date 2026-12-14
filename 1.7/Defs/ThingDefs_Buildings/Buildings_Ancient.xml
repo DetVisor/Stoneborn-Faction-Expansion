@@ -1632,6 +1632,8 @@
       <damageData>
         <rect>(0,0.35,1,0.3)</rect>
       </damageData>
+	  <drawOffsetEast>(0,-0.01,0)</drawOffsetEast>
+	  <drawOffsetWest>(0,-0.01,0)</drawOffsetWest>
     </graphicData>
 	<startingHpRange>0.5~1.3</startingHpRange>
 	<size>(1,1)</size>

@@ -1192,6 +1192,8 @@
 		  <damageData>
 			<rect>(0,0.35,1,0.3)</rect>
 		  </damageData>
+		  <drawOffsetEast>(0,-0.01,0)</drawOffsetEast>
+		  <drawOffsetWest>(0,-0.01,0)</drawOffsetWest>
 		</graphicData>
 		<defaultPlacingRot>East</defaultPlacingRot>
 		<rotatable>true</rotatable>
