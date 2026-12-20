@@ -1671,6 +1671,41 @@
     <constructEffect>ConstructMetal</constructEffect>
     <clearBuildingArea>false</clearBuildingArea>
   </ThingDef>
+  
+  <ThingDef ParentName="BuildingBase">
+    <defName>LTS_Dwarven_Autocart</defName>
+    <label>ruined autocart</label>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <description>An ancient stoneborn automata, rusted beyond use. Autocart such as this one once transported resources along vast inter-fortress tunnels.</description>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <graphicData>
+      <texPath>Things/Building/Ruins/Dwarven_Autocart/Autocart</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+	  <drawOffset>0,0,0.2</drawOffset>
+    </graphicData>
+    <defaultPlacingRot>East</defaultPlacingRot>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+    </statBases>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <blockWind>true</blockWind>
+    <filthLeaving>DV_Filth_MithriumBits</filthLeaving>
+    <rotatable>true</rotatable>
+    <costList>
+      <DV_Mithrium>20</DV_Mithrium>
+    </costList>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+      <canLandGravshipOn>true</canLandGravshipOn>
+    </building>
+  </ThingDef>
 
   <ThingDef MayRequire="det.sbcuisine" ParentName="DV_SackCrate">
     <defName>DV_Dwarven_FlourSack</defName>

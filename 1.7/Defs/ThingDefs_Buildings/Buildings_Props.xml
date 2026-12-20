@@ -1212,6 +1212,39 @@
 		<prop>LTS_Prop_Stoneborn_Dwarven_MinecartRailBumper</prop>
     </VFEProps.PropDef>
 	
+	<ThingDef ParentName="VFEPD_ColourableFurnitureBase" MayRequire="VanillaExpanded.VFEPropsandDecor">
+		<defName>LTS_Prop_Stoneborn_Dwarven_Autocart</defName>
+		<label>ruined autocart</label>
+		<description>An ancient stoneborn autocart automata, rusted beyond use. This one is a replica.</description>
+		<size>(1,2)</size>
+		<fillPercent>0.25</fillPercent>
+		<graphicData>
+		  <texPath>Things/Building/Ruins/Dwarven_Autocart/Autocart</texPath>
+		  <graphicClass>Graphic_Multi</graphicClass>
+		  <drawSize>(3,3)</drawSize>
+		  <!--<shadowData>
+			<volume>(0.76,0.3,0.15)</volume>
+			<offset>(0,0,-0.39)</offset>
+		  </shadowData>-->
+		  <drawOffset>0,0,0.2</drawOffset>
+		</graphicData>
+		<defaultPlacingRot>East</defaultPlacingRot>
+		<rotatable>true</rotatable>
+		<statBases>
+			<MaxHitPoints>250</MaxHitPoints>
+			<WorkToBuild>0</WorkToBuild>
+			<Flammability>0</Flammability>
+		</statBases>
+		<passability>PassThroughOnly</passability>
+		<pathCost>42</pathCost>
+	</ThingDef>
+	<VFEProps.PropDef MayRequire="VanillaExpanded.VFEPropsandDecor">
+		<defName>LTS_Prop_Stoneborn_Dwarven_Autocart</defName>
+		<category>LTS_PropCategory_Stoneborn</category>
+		<priority>1</priority>
+		<prop>LTS_Prop_Stoneborn_Dwarven_Autocart</prop>
+    </VFEProps.PropDef>
+	
 	<ThingDef ParentName="VFEPD_ColourableFurnitureBase" MayRequire="det.sbcuisine,VanillaExpanded.VFEPropsandDecor">
 		<defName>LTS_Prop_Stoneborn_Dwarven_FlourSack</defName>
 		<label>flour sack</label>
